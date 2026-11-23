@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Castle Group | A proposal to your Board</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"ABC Arizona Flare";src:url("fonts/abc-arizona-flare.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--black:#000;--ink:#0B0B0B;--white:#fff;--gold:#C9A44A;--gold-dk:#A5803F;--grey:#e8e8e8;--cream:#f0eadd;--mute:#5E5E5E;--bg:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--white);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+em,i{font-style:normal}
+
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;max-width:1500px;margin:0 auto;padding:56px 40px 28px;
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.top b{color:var(--white)}
+.deck{display:grid;gap:44px;max-width:1500px;margin:0 auto;padding:0 40px 96px}
+
+/* ---------- slide system: sized in cqw so each slide scales as one piece (1cqw = 19.2px at 1920) ---------- */
+.s{position:relative;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:var(--white);color:var(--black);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.s--dark{background:var(--black);color:var(--white)}
+.s>*{position:absolute}
+.fl{font-family:"ABC Arizona Flare",Georgia,serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em}
+.gold{color:var(--gold)}
+.s:not(.s--dark) .gold{color:var(--gold-dk)}
+.reg{font-size:.36em;vertical-align:top;position:relative;top:.16em;margin-left:.05em;letter-spacing:0;color:var(--gold)}
+.body{font-size:1.04cqw;line-height:1.6;color:var(--mute)}
+.s--dark .body{color:rgba(255,255,255,.7)}
+.cap{font-size:.64cqw;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+
+/* running chrome */
+.eb{top:3.2cqw;left:4.2cqw;display:flex;align-items:center;gap:.7cqw}
+.eb::before,.dot::before{content:"";width:.42cqw;height:.42cqw;border-radius:50%;background:var(--gold);flex:none}
+.folio{top:3.2cqw;right:4.2cqw;opacity:.55}
+.foot{bottom:3cqw;left:4.2cqw;opacity:.5}
+
+/* the one Castle shape: rectangle with both top corners scooped inward */
+.notch{--n:2.6cqw;
+  -webkit-mask:radial-gradient(circle var(--n) at 0 0,transparent 98%,#000 100%) left top/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 0,transparent 98%,#000 100%) right top/51% 100% no-repeat;
+  mask:radial-gradient(circle var(--n) at 0 0,transparent 98%,#000 100%) left top/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 0,transparent 98%,#000 100%) right top/51% 100% no-repeat}
+
+/* keyword tags: solid blocks, all caps, one small size, grey and cream only */
+.tag{display:inline-flex;align-items:center;gap:.55cqw;padding:.55cqw .9cqw .58cqw;font-size:.6cqw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:var(--grey);color:var(--black);line-height:1}
+.tag--c{background:var(--cream)}
+.tag::before{content:"";width:.36cqw;height:.36cqw;border-radius:50%;background:var(--gold-dk);flex:none}
+
+/* =========================================================== 01 COVER */
+.cv-ph{left:52cqw;right:4.2cqw;top:4.2cqw;bottom:0;--n:5.2cqw}
+.cv-ph img{object-position:50% 38%}
+.cv-for{left:4.2cqw;top:10.6cqw}
+.cv-t{left:4.2cqw;top:14cqw;font-size:5.15cqw;width:46cqw}
+.cv-t span{display:block}
+.cv-meta{left:4.2cqw;bottom:4.2cqw;width:43.6cqw;display:grid;grid-template-columns:1fr 1.25fr 1fr;column-gap:1.6cqw}
+.cv-meta div{padding-top:1cqw;border-top:1px solid rgba(255,255,255,.22)}
+.cv-meta span{display:block;color:var(--gold);margin-bottom:.55cqw}
+.cv-meta b{display:block;font-size:.86cqw;font-weight:500;line-height:1.4;color:rgba(255,255,255,.86)}
+.cv-tag{left:55.4cqw;bottom:3.4cqw}
+
+/* =========================================================== 02 THE BOARD'S YEAR */
+.yr-t{left:4.2cqw;top:8.6cqw;font-size:4.5cqw}
+.yr-b{left:58cqw;top:9.4cqw;width:33cqw}
+.cal{left:4.2cqw;right:4.2cqw;top:22.4cqw;height:17cqw}
+.cal .m{position:absolute;top:0;bottom:0;border-left:1px solid rgba(0,0,0,.12)}
+.cal .m:last-of-type{border-right:1px solid rgba(0,0,0,.12)}
+.cal .m b{position:absolute;top:0;left:.7cqw;font-size:.66cqw;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--black)}
+.cal .hd{position:absolute;left:0;right:0;top:1.9cqw;height:1px;background:var(--black)}
+.cal .tag{position:absolute}
+.hur{position:absolute;height:2.1cqw;background:var(--gold);display:flex;align-items:center;justify-content:space-between;padding:0 1cqw;font-size:.62cqw;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--black)}
+.every{position:absolute;left:0;right:0;bottom:0;height:2.3cqw;display:flex;align-items:center;gap:1.1cqw;border-top:1px dashed rgba(0,0,0,.28);font-size:.62cqw;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.every b{color:var(--black)}
+.every i{width:.3cqw;height:.3cqw;border-radius:50%;background:var(--gold-dk)}
+.yr-s{left:4.2cqw;top:44.6cqw;font-size:2.3cqw;width:60cqw;line-height:1.08}
+.yr-n{right:4.2cqw;top:47.6cqw;width:24cqw;font-size:.74cqw;line-height:1.5;color:var(--mute);text-align:right}
+
+/* =========================================================== 03 FIRST 90 DAYS */
+.tr-t{left:4.2cqw;top:8.6cqw;font-size:4.1cqw;width:46cqw}
+.tr-b{left:4.2cqw;top:23.6cqw;width:34cqw}
+.tr-ph{left:56cqw;right:4.2cqw;top:4.2cqw;height:25.4cqw}
+.tr-ph img{object-position:50% 40%}
+.tr-tag{left:58.4cqw;top:26.4cqw}
+.ruler{left:4.2cqw;right:4.2cqw;top:34.6cqw;height:2.6cqw}
+.ruler .base{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold)}
+.ruler .tk{position:absolute;bottom:0;width:1px;height:.55cqw;background:rgba(255,255,255,.32)}
+.ruler .tk.t10{height:1.15cqw;background:rgba(255,255,255,.6)}
+.ruler .end{position:absolute;bottom:calc(100% + .2cqw);font-size:.62cqw;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.ruler .nd{position:absolute;bottom:-.55cqw;width:1.15cqw;height:1.15cqw;border-radius:50%;background:var(--black);border:2px solid var(--gold);transform:translateX(-50%)}
+.ruler .nd.on{background:var(--gold)}
+.phases{left:4.2cqw;right:4.2cqw;top:40.6cqw;display:grid;grid-template-columns:repeat(4,1fr);column-gap:2.4cqw}
+.phases .cap{display:block;color:var(--gold);margin-bottom:.9cqw}
+.phases h3{font-family:"ABC Arizona Flare",Georgia,serif;font-weight:400;text-transform:uppercase;font-size:1.9cqw;line-height:1}
+.phases p{margin-top:.8cqw;font-size:.86cqw;line-height:1.55;color:rgba(255,255,255,.66);max-width:19cqw}
+
+/* =========================================================== 04 THE MONEY */
+.mo-t{left:4.2cqw;top:8.6cqw;font-size:4.3cqw;width:44cqw}
+.fdr{left:4.2cqw;top:24.4cqw;display:flex;gap:1.2cqw}
+.fdr div{position:relative;width:8.6cqw;height:11cqw;--n:1.5cqw;display:flex;flex-direction:column;justify-content:flex-end;padding:1cqw}
+.fdr .cpa{background:var(--gold)}
+.fdr .nc{background:var(--grey)}
+.fdr b{font-family:"ABC Arizona Flare",Georgia,serif;font-weight:400;font-size:2.2cqw;line-height:1}
+.fdr span{margin-top:.4cqw}
+.mo-b{left:4.2cqw;top:38.6cqw;width:39cqw}
+.svc{left:4.2cqw;top:45.6cqw;width:42cqw;display:flex;flex-wrap:wrap;gap:.5cqw}
+.dash{left:52cqw;right:4.2cqw;top:4.2cqw;bottom:4.2cqw;background:var(--black);color:var(--white);--n:2.4cqw;padding:3.4cqw 3cqw 2.4cqw}
+.dash-h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:1.2cqw;border-bottom:1px solid rgba(255,255,255,.22)}
+.dash-h h4{font-family:"ABC Arizona Flare",Georgia,serif;font-weight:400;text-transform:uppercase;font-size:1.5cqw}
+.dash-h span{color:var(--gold)}
+.row{display:grid;grid-template-columns:12.6cqw 1fr 8.4cqw;align-items:center;gap:1.4cqw;padding:1.7cqw 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.row .k{font-size:.62cqw;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);line-height:1.5}
+.row .v{font-family:"ABC Arizona Flare",Georgia,serif;font-size:2.1cqw;line-height:1;text-align:right}
+.row .v small{display:block;margin-top:.35cqw;font-family:Inter,sans-serif;font-size:.6cqw;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.bar{position:relative;height:.5cqw;background:rgba(255,255,255,.12)}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold)}
+.bar u{position:absolute;top:-.45cqw;bottom:-.45cqw;width:1px;background:rgba(255,255,255,.7)}
+.spark{display:flex;align-items:flex-end;gap:.32cqw;height:2.2cqw}
+.spark i{flex:1;background:rgba(255,255,255,.22)}
+.spark i:last-child{background:var(--gold)}
+.dash-f{position:absolute;left:3cqw;right:3cqw;bottom:2.2cqw;display:flex;justify-content:space-between;color:rgba(255,255,255,.45)}
+
+/* =========================================================== 05 ROYAL SERVICE, ROUND THE CLOCK */
+.rs-t{left:4.2cqw;top:8.6cqw;font-size:3.5cqw;width:40cqw}
+.rs-b{left:4.2cqw;top:24.4cqw;width:33cqw}
+.rs-ph{left:4.2cqw;width:37cqw;top:33.2cqw;bottom:4.2cqw;--n:2.2cqw}
+.rs-ph img{object-position:60% 50%}
+.dial{left:44cqw;top:7cqw;width:32cqw;height:41.4cqw}
+.dial svg{width:100%;height:100%;overflow:visible}
+.legend{left:81.6cqw;right:4.2cqw;top:9.6cqw;display:grid;gap:0}
+.legend div{display:grid;grid-template-columns:1.6cqw 1fr;column-gap:.9cqw;padding:1.05cqw 0;border-top:1px solid rgba(255,255,255,.18)}
+.legend div:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.legend em{grid-row:span 2;width:1.6cqw;height:1.6cqw;border-radius:50%;background:var(--gold);color:var(--black);display:grid;place-items:center;font-size:.66cqw;font-weight:700}
+.legend span{color:var(--gold)}
+.legend b{margin-top:.3cqw;font-size:.82cqw;font-weight:500;line-height:1.38;color:rgba(255,255,255,.86)}
+
+/* =========================================================== 06 BOARDS THAT SWITCHED */
+.sw-t{left:4.2cqw;top:8.6cqw;font-size:3.9cqw;width:56cqw}
+.qs{left:4.2cqw;top:19.4cqw;width:58cqw;display:grid;grid-template-columns:1fr 1fr;column-gap:2.4cqw}
+.q .ph{height:15.2cqw;--n:2cqw}
+.q .mark{display:block;margin-top:1.8cqw;font-family:"ABC Arizona Flare",Georgia,serif;font-size:3.6cqw;line-height:.5;height:1.5cqw;color:var(--gold-dk)}
+.q blockquote{font-size:1.06cqw;line-height:1.55;color:var(--black);font-weight:500}
+.q p{margin-top:1.2cqw;padding-top:1cqw;border-top:1px solid rgba(0,0,0,.14);display:flex;justify-content:space-between;gap:1cqw}
+.q p span:last-child{color:var(--mute)}
+.badges{left:4.2cqw;bottom:3.6cqw;display:flex;align-items:center;gap:2cqw}
+.badges img{width:auto;height:4.4cqw;object-fit:contain}
+.badges span{color:var(--mute);margin-right:.4cqw}
+.ask{right:0;top:0;bottom:0;width:31.6cqw;background:var(--black);color:var(--white);padding:3.2cqw 4.2cqw 3.6cqw 3.4cqw;display:flex;flex-direction:column}
+.ask .crest{width:7.4cqw;height:7.6cqw;margin-top:3cqw}
+.ask .crest img{object-fit:contain;object-position:left}
+.facts{margin-top:2.4cqw;display:grid}
+.facts div{display:flex;justify-content:space-between;align-items:baseline;padding:.95cqw 0;border-top:1px solid rgba(255,255,255,.2)}
+.facts b{font-family:"ABC Arizona Flare",Georgia,serif;font-weight:400;font-size:2cqw;line-height:1;color:var(--gold)}
+.facts span{color:rgba(255,255,255,.7)}
+.cta{margin-top:auto}
+.cta h3{font-family:"ABC Arizona Flare",Georgia,serif;font-weight:400;text-transform:uppercase;font-size:1.9cqw;line-height:1.05}
+.btn{display:inline-flex;align-items:center;gap:1cqw;margin-top:1.5cqw;padding:1.1cqw 1.6cqw;background:var(--gold);color:var(--black);font-size:.68cqw;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.btn svg{width:.9cqw;height:.9cqw}
+.cta p{margin-top:1.3cqw;font-size:.86cqw;line-height:1.6;color:rgba(255,255,255,.7)}
+.cta p b{color:var(--white);font-weight:600}
+
+/* single-slide view for rendering: ?s=1..6 */
+html.one body{background:#000}
+html.one .top{display:none}
+html.one .deck{max-width:none;padding:0;gap:0}
+html.one .s{box-shadow:none}
+@media (max-width:700px){.top{padding:28px 16px 16px;flex-direction:column;gap:6px}.deck{padding:0 16px 56px;gap:20px}}
+</style>
+<script>(()=>{const n=+new URLSearchParams(location.search).get('s');if(n){document.documentElement.classList.add('one');document.write(`<style>.s:not(:nth-of-type(${n})){display:none}</style>`)}})()</script>
+</head>
+<body>
+
+<header class="top"><span><b>Castle Group</b> · A proposal to your Board</span><span>Deck · 6 slides · 16:9</span></header>
+
+<main class="deck">
+
+<!-- 01 COVER: written to the people who hire Castle, a community's Board of Directors -->
+<section class="s s--dark" aria-label="Slide 1, cover">
+  <span class="eb cap">Castle Group · Community association management</span>
+  <div class="cv-ph notch"><img src="img/opt/hero-1920.jpg" alt="The Castle Group crest on a living green wall"></div>
+  <span class="tag tag--c cv-tag">Royal Service® since 1980</span>
+  <p class="cv-for cap gold">A proposal to the Board of Directors</p>
+  <h1 class="fl cv-t"><span>The Board</span><span>serves the</span><span>building.</span><span class="gold">We serve</span><span class="gold">the Board.</span></h1>
+  <div class="cv-meta">
+    <div><span class="cap">Prepared for</span><b>Your Board of Directors</b></div>
+    <div><span class="cap">Subject</span><b>Full-service community association management</b></div>
+    <div><span class="cap">From</span><b>Castle Group, Plantation, FL</b></div>
+  </div>
+</section>
+
+<!-- 02 THE BOARD'S YEAR: the audience's real problem, before a word about Castle -->
+<section class="s" aria-label="Slide 2, the Board's year">
+  <span class="eb cap">01 · The Board's year</span>
+  <span class="folio cap">02 / 06</span>
+  <h2 class="fl yr-t">You volunteered<br>for this.</h2>
+  <p class="body yr-b">Unpaid, elected, and answerable for every dollar, every contract and every leak. This is what a Florida Board carries in a typical year, on top of a day job.</p>
+  <div class="cal" id="cal" aria-label="A typical Board year from January to December"></div>
+  <h3 class="fl yr-s">Castle carries the work.<br><span class="gold">Your Board keeps control.</span></h3>
+  <p class="yr-n">A typical calendar for a Florida association on a January fiscal year. Dates vary by community.</p>
+</section>
+
+<!-- 03 THE FIRST 90 DAYS: the biggest fear in switching managers is the switch itself -->
+<section class="s s--dark" aria-label="Slide 3, the first 90 days">
+  <span class="eb cap">02 · The first 90 days</span>
+  <span class="folio cap">03 / 06</span>
+  <h2 class="fl tr-t">From handshake to handover in <span class="gold">ninety days.</span></h2>
+  <p class="body tr-b">Changing managers sounds like chaos. It isn't. One dedicated Transition Team runs the changeover, so residents notice the improvement, not the paperwork.</p>
+  <div class="tr-ph notch"><img src="img/opt/team-walk.jpg" alt="A Castle on-site team walking through a community"></div>
+  <span class="tag tag--c tr-tag">One Transition Team, start to finish</span>
+  <div class="ruler" id="ruler" aria-label="A 90-day transition timeline"></div>
+  <div class="phases">
+    <div><span class="cap">Phase 01</span><h3>Records</h3><p>Files, accounts, contracts and history moved over from your current manager.</p></div>
+    <div><span class="cap">Phase 02</span><h3>Reporting</h3><p>Your Board dashboard and monthly financial package built around what you track.</p></div>
+    <div><span class="cap">Phase 03</span><h3>Residents</h3><p>Clear communication to every owner, and your on-site team introduced in person.</p></div>
+    <div><span class="cap">Phase 04</span><h3>Systems live</h3><p>Every system running. Royal Service<span class="reg">®</span> from the first morning after.</p></div>
+  </div>
+</section>
+
+<!-- 04 THE MONEY: what a Board is personally accountable for -->
+<section class="s" aria-label="Slide 4, financial stewardship">
+  <span class="eb cap">03 · Financial stewardship</span>
+  <h2 class="fl mo-t">Two of our three founders are <span class="gold">CPA<span style="text-transform:none">s</span>.</span></h2>
+  <div class="fdr">
+    <div class="cpa notch"><b>CPA</b><span class="cap">Founder</span></div>
+    <div class="cpa notch"><b>CPA</b><span class="cap">Founder</span></div>
+    <div class="nc notch"><b>&nbsp;</b><span class="cap">Founder</span></div>
+  </div>
+  <p class="body mo-b">So accounting stays in-house, and your books are kept by people with an insider's eye for cost control. Your Board sees every number, every month, online.</p>
+  <div class="svc">
+    <span class="tag">Budgeting</span><span class="tag tag--c">Reserve management</span><span class="tag">Insurance management</span>
+    <span class="tag tag--c">Accounts payable</span><span class="tag">Invoice management</span><span class="tag tag--c">Monthly reporting</span>
+  </div>
+  <div class="dash notch" role="img" aria-label="Sample Board dashboard with illustrative figures">
+    <div class="dash-h"><h4>Board dashboard</h4><span class="cap">Month 06 · Year to date</span></div>
+    <div class="row"><span class="k">Operating budget</span><div class="bar"><i style="width:47%"></i><u style="left:50%"></u></div><span class="v">−1.8%<small>Under budget</small></span></div>
+    <div class="row"><span class="k">Reserves funded</span><div class="bar"><i style="width:84%"></i><u style="left:100%"></u></div><span class="v">84%<small>On plan</small></span></div>
+    <div class="row"><span class="k">Owner delinquency</span><div class="spark"><i style="height:90%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:46%"></i><i style="height:38%"></i></div><span class="v">2.1%<small>Down 6 months</small></span></div>
+    <div class="row"><span class="k">Insurance renewal</span><div class="bar"><i style="width:100%"></i></div><span class="v">Bound<small>Before deadline</small></span></div>
+    <div class="row"><span class="k">Work orders</span><div class="spark"><i style="height:60%"></i><i style="height:72%"></i><i style="height:50%"></i><i style="height:64%"></i><i style="height:44%"></i><i style="height:36%"></i></div><span class="v">2.3<small>Days to close</small></span></div>
+    <div class="dash-f cap"><span>Illustrative figures</span><span>Live in your Board portal</span></div>
+  </div>
+  <span class="foot cap">castlegroup.com</span>
+</section>
+
+<!-- 05 RESIDENTS: what owners feel, which is what Boards get judged on -->
+<section class="s s--dark" aria-label="Slide 5, Royal Service round the clock">
+  <span class="eb cap">04 · The resident experience</span>
+  <span class="folio cap">05 / 06</span>
+  <h2 class="fl rs-t">Residents never read the budget. <span class="gold">They feel the service.</span></h2>
+  <p class="body rs-b">Royal Service<span class="reg">®</span> is the standard our Founders built, and the one owners judge their Board by. It runs on the hours you never see.</p>
+  <div class="rs-ph notch"><img src="img/opt/Royal-Service-desktop.jpg" alt="A white-gloved hand ringing a silver service bell"></div>
+  <div class="dial" id="dial" aria-label="A 24-hour dial of Castle touchpoints in a resident's day"></div>
+  <div class="legend">
+    <div><em>1</em><span class="cap">07:00</span><b>Castle Concierge<sup>℠</sup> at the front desk</b></div>
+    <div><em>2</em><span class="cap">09:30</span><b>On-site manager walks the property</b></div>
+    <div><em>3</em><span class="cap">12:30</span><b>Lunch service at the club</b></div>
+    <div><em>4</em><span class="cap">18:00</span><b>Resident social on the terrace</b></div>
+    <div><em>5</em><span class="cap">02:00</span><b>Storm and emergency response, any hour</b></div>
+  </div>
+</section>
+
+<!-- 06 PROOF + THE ASK: Boards like them, in their own words -->
+<section class="s" aria-label="Slide 6, Boards that switched">
+  <span class="eb cap">05 · Boards that switched</span>
+  <h2 class="fl sw-t">Don't take our word.<br><span class="gold">Take theirs.</span></h2>
+  <div class="qs">
+    <figure class="q">
+      <div class="ph notch"><img src="img/opt/Mariners-Club-Key-Largo.jpg" alt="Mariners Club, Key Largo, pool and waterfront"></div>
+      <span class="mark">“</span>
+      <blockquote>Since moving our property management servicing to Castle we have seen tremendous improvement at the Mariners Club.</blockquote>
+      <p class="cap"><span>Board President</span><span>Mariners Club · Key Largo</span></p>
+    </figure>
+    <figure class="q">
+      <div class="ph notch"><img src="img/opt/VR.jpg" alt="Valencia Reserve entrance at dusk" style="object-position:50% 60%"></div>
+      <span class="mark">“</span>
+      <blockquote>Upon Castle’s arrival, we noticed an immediate difference in the quality of service and appearance of the community.</blockquote>
+      <p class="cap"><span>Board President</span><span>Valencia Reserve · Boynton Beach</span></p>
+    </figure>
+  </div>
+  <div class="badges">
+    <span class="cap">Recognised by</span>
+    <img src="img/opt/Castle_Mgt_LLC_US_English_2026_Certification_Badge_1.png" alt="Great Place to Work certified 2026">
+    <img src="img/opt/PF-Certified-Seal-Color-2018-350x350.png" alt="People First certified">
+    <img src="img/opt/RCAlogoDiamond-2017-3-350x350.png" alt="FLCAJ Readers' Choice Awards, Diamond">
+    <img src="img/opt/SFBJ-Web-badge-300x294.png" alt="South Florida Homeowners Association affiliate">
+  </div>
+  <aside class="ask">
+    <span class="cap" style="color:var(--gold)">06 / 06</span>
+    <div class="crest"><img src="deck-assets/crest.png" alt="Castle Group crest"></div>
+    <div class="facts">
+      <div><b>1980</b><span class="cap">Founded in Florida</span></div>
+      <div><b>3,000+</b><span class="cap">Team members</span></div>
+      <div><b>6</b><span class="cap">States served</span></div>
+      <div><b>90</b><span class="cap">Days, typical transition</span></div>
+    </div>
+    <div class="cta">
+      <h3>Let's talk about your community.</h3>
+      <span class="btn">Request a proposal <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5"/></svg></span>
+      <p><b>(800) 337-5850</b><br>castlegroup.com</p>
+    </div>
+  </aside>
+</section>
+
+</main>
+
+<script>
+(() => {
+  /* ---- 02: the Board's calendar ---- */
+  const cal=document.getElementById('cal'), M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], w=100/12;
+  let h=M.map((m,i)=>`<div class="m" style="left:${i*w}%;width:${w}%"><b>${m}</b></div>`).join('')+'<span class="hd"></span>';
+  /* [label, month index (fractional ok), row (cqw from top), cream?] */
+  const T=[['Annual meeting',0,3.1,1],['Elections',0,5.6,0],['New-director education',1,8.1,0],
+           ['Year-end financials due',3,3.1,1],['Insurance renewal',4,5.6,0],['Milestone inspection',6,3.1,1],
+           ['Structural reserve study',7,8.1,0],['Budget drafting',8,5.6,1],['Budget notice to owners',9.55,3.1,0],['Budget adoption',11,8.1,1,1]];
+  h+=T.map(([l,m,r,c,e])=>`<span class="tag${c?' tag--c':''}" style="${e?`right:.7cqw`:`left:calc(${m*w}% + .7cqw)`};top:${r}cqw">${l}</span>`).join('');
+  h+=`<div class="hur" style="left:${5*w}%;width:${6*w}%;top:11.4cqw"><span>Hurricane season</span><span>June 1 – November 30</span></div>`;
+  h+=`<div class="every"><b>Every month</b><i></i>Board meeting<i></i>Financial statements<i></i>Vendors &amp; contracts<i></i>Violations<i></i>Resident calls<i></i>The 2 a.m. leak</div>`;
+  cal.innerHTML=h;
+
+  /* ---- 03: 90-day ruler ---- */
+  const ru=document.getElementById('ruler'); let r='<span class="base"></span>';
+  for(let d=0;d<=90;d++) r+=`<span class="tk${d%10?'':' t10'}" style="left:${d/90*100}%"></span>`;
+  r+=`<span class="end cap" style="left:0">Day 1</span><span class="end cap" style="right:0">Day 90</span>`;
+  [0,23.5,47,70.5].forEach((c,i)=>r+=`<span class="nd${i===3?' on':''}" style="left:calc(${c/91.6*100}% + .58cqw)"></span>`);
+  ru.innerHTML=r;
+
+  /* ---- 05: 24-hour service dial (00 at top, clockwise) ---- */
+  const cx=170,cy=210,R=150, pt=(hh,rad)=>{const a=(hh/24)*2*Math.PI;return [cx+rad*Math.sin(a),cy-rad*Math.cos(a)]};
+  const arc=(h1,h2,rad)=>{const [x1,y1]=pt(h1,rad),[x2,y2]=pt(h2,rad);return `M${x1} ${y1}A${rad} ${rad} 0 ${(h2-h1)>12?1:0} 1 ${x2} ${y2}`};
+  let s=`<svg viewBox="0 0 340 440" font-family="Inter,sans-serif">`;
+  s+=`<path d="${arc(6,20,R-14)}" stroke="#C9A44A" stroke-opacity=".22" stroke-width="10" fill="none"/>`;
+  s+=`<path d="${arc(20,30,R-14)}" stroke="#fff" stroke-opacity=".06" stroke-width="10" fill="none"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#fff" stroke-opacity=".28"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R-28}" fill="none" stroke="#fff" stroke-opacity=".1"/>`;
+  for(let q=0;q<96;q++){const hh=q/4,big=q%4===0,[x1,y1]=pt(hh,R),[x2,y2]=pt(hh,R+(big?8:4));s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-opacity="${big?.6:.25}"/>`}
+  [0,6,12,18].forEach(hh=>{const [x,y]=pt(hh,R+(hh%12?16:22));s+=`<text x="${x}" y="${y+3.5}" text-anchor="${hh===6?'start':hh===18?'end':'middle'}" font-size="10" font-weight="700" letter-spacing="1.6" fill="#fff" fill-opacity=".6">${String(hh).padStart(2,'0')}:00</text>`});
+  const P=[[7,1],[9.5,2],[12.5,3],[18,4],[2,5]];
+  P.forEach(([hh,n])=>{const [x,y]=pt(hh,R-14),[x0,y0]=pt(hh,R-40);s+=`<circle cx="${x}" cy="${y}" r="10" fill="#C9A44A"/><text x="${x}" y="${y+3.6}" text-anchor="middle" font-size="10" font-weight="700" fill="#000">${n}</text>`});
+  s+=`<text x="${cx}" y="${cy-8}" text-anchor="middle" font-family="ABC Arizona Flare,Georgia,serif" font-size="26" fill="#fff">ROYAL</text>`;
+  s+=`<text x="${cx}" y="${cy+20}" text-anchor="middle" font-family="ABC Arizona Flare,Georgia,serif" font-size="26" fill="#fff">SERVICE<tspan font-size="9" dy="-12" fill="#C9A44A">®</tspan></text>`;
+  s+=`<text x="${cx}" y="${cy+44}" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="2.4" fill="#C9A44A">ROUND THE CLOCK</text>`;
+  s+=`<text x="${cx}" y="${cy+R+52}" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="2.2" fill="#fff" fill-opacity=".45">GOLD IS DAYTIME · GREY IS OVERNIGHT</text>`;
+  s+='</svg>';
+  document.getElementById('dial').innerHTML=s;
+})();
+</script>
+</body>
+</html>
